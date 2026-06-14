@@ -1,0 +1,208 @@
+/* Reset & base */
+*{box-sizing: border-box;margin:0;padding:0}
+html,body{height:100%}
+:root{
+    --bg:#f6fbfa;
+    --primary:#0b6b6b;
+    --accent:#d49a00;
+    --muted:#6b6b6b;
+    --card:#ffffff;
+    --max-width:1100px;
+    --gap:1rem;
+}
+body{
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at 10% 10%, #f0fffb 0%, var(--bg) 40%);
+    color:var(--primary);
+    line-height:1.6;
+    direction: rtl;
+    padding:20px;
+}
+
+/* Page container */
+.container{
+    max-width:var(--max-width);
+    margin:0 auto;
+    display:flex;
+    gap:var(--gap);
+    align-items:flex-start;
+    flex-wrap:wrap;
+}
+
+/* Header */
+.site-header{
+    width:100%;
+    background:linear-gradient(90deg, rgba(13,87,87,0.12), rgba(33,150,150,0.06));
+    border-radius:8px;
+    padding:12px 18px;
+    margin-bottom:16px;
+}
+.site-header .container-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:56px;height:56px;border-radius:8px;overflow:hidden;flex:0 0 56px}
+.logo img{width:100%;height:100%;object-fit:cover}
+.site-title{font-size:1.35rem;font-weight:700;color:var(--primary)}
+.site-desc{font-size:0.95rem;color:var(--muted)}
+
+/* Primary navigation */
+.site-nav{display:flex;align-items:center;gap:8px}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-links a{padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--primary);font-weight:600}
+.nav-links a:hover{background:rgba(11,107,107,0.06)}
+
+/* Mobile toggle */
+.nav-toggle{display:none;background:transparent;border:1px solid rgba(11,107,107,0.06);padding:8px;border-radius:6px}
+
+@media (max-width:900px){
+    .site-header .container-inner{align-items:flex-start}
+    .nav-links{display:none;width:100%;flex-direction:column;gap:6px;margin-top:8px}
+    .nav-links.show{display:flex}
+    .nav-toggle{display:inline-flex}
+}
+
+/* Navigation */
+.nav{
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center
+}
+.nav a{
+    text-decoration:none;color:var(--primary);background:transparent;padding:8px 12px;border-radius:6px;font-weight:600
+}
+.nav a:hover{background:rgba(11,107,107,0.08)}
+
+/* Main / Aside layout */
+main{
+    flex:1 1 620px;
+    background:var(--card);
+    padding:18px;border-radius:8px;box-shadow:0 6px 18px rgba(13,87,87,0.06);
+}
+aside{
+    flex:0 0 300px;
+    background:var(--card);
+    padding:16px;border-radius:8px;box-shadow:0 6px 18px rgba(13,87,87,0.04);
+}
+
+/* Utility elements */
+.card{background:var(--card);Padding:14px;border-radius:8px;margin-bottom:12px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+
+/* Images */
+img{max-width:100%;height:auto;border-radius:6px;display:block}
+
+/* Footer */
+footer{width:100%;margin-top:18px;padding:12px 6px;color:var(--muted);font-size:0.95rem}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:right}
+th{background:transparent;color:var(--primary)}
+
+/* Forms */
+input[type=text],textarea,select{width:100%;padding:10px;border:1px solid #e6e6e6;border-radius:6px}
+button{background:var(--accent);color:#fff;padding:10px 14px;border:none;border-radius:6px;cursor:pointer}
+button.secondary{background:#e7e7e7;color:var(--primary)}
+
+/* Responsive tweaks */
+@media (max-width:900px){
+    aside{flex:1 1 100%}
+    main{flex:1 1 100%}
+    .container{padding:0 8px}
+    header h1{font-size:1.35rem}
+}
+
+@media (prefers-color-scheme:dark){
+    :root{--bg:#031617;--card:#072025;--primary:#9fe7e7;--muted:#9fb8b8;--accent:#d6a200}
+    body{background:linear-gradient(180deg,#011312,#042226)}
+    header,aside,main{box-shadow:none}
+}
+
+/* Small helpers for Arabic content */
+.lead{font-size:1.1rem;font-weight:600;color:var(--primary)}
+.spaced{letter-spacing:0.5px}
+
+/* Fallback for any generic div styling removed to avoid overriding components */
+/* Specific component styles should be added per-page if needed */
+
+/* Typography (global) */
+html{font-size:16px}
+h1,h2,h3,h4,h5,h6{color:var(--primary);line-height:1.2;margin:0 0 0.5rem}
+h1{font-size:1.9rem}
+h2{font-size:1.5rem}
+h3{font-size:1.25rem}
+h4{font-size:1.05rem}
+p{margin:0 0 0.9rem;color:rgba(11,107,107,0.9)}
+small{font-size:0.85rem;color:var(--muted)}
+.text-right{text-align:right}
+.text-left{text-align:left}
+.text-center{text-align:center}
+.muted{color:var(--muted)}
+.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead{font-size:1.12rem}
+
+/* Image sizing utilities */
+.img-xs{width:64px;height:auto}
+.img-sm{width:120px;height:auto}
+.img-md{width:240px;height:auto}
+.img-lg{width:480px;height:auto}
+.img-full{width:100%;height:auto}
+.img-cover{width:100%;height:200px;object-fit:cover;border-radius:6px}
+.avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;display:inline-block}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.figure{display:block}
+.figure figcaption{font-size:0.9rem;color:var(--muted);margin-top:6px;text-align:right}
+
+/* Max width helpers */
+.max-w-200{max-width:200px}
+.max-w-400{max-width:400px}
+.max-w-800{max-width:800px}
+
+@media (max-width:600px){
+    html{font-size:15px}
+    h1{font-size:1.4rem}
+    h2{font-size:1.2rem}
+}
+
+/* Page backgrounds and watermark */
+.page-bg{
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    position:relative;
+    min-height:100vh;
+    padding:28px;
+}
+.page-bg .content{position:relative;z-index:1}
+.page-bg.overlay::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,0.18);pointer-events:none;z-index:0;border-radius:8px}
+
+/* Example background helpers (place images in imgs/) */
+.bg-hero{background-image:url('imgs/bg-hero.jpg')}
+.bg-pattern{background-image:url('imgs/bg-pattern.png');background-repeat:repeat;background-size:auto}
+.bg-fixed{background-attachment:fixed}
+
+/* Watermark / emblem (religious logo) */
+.page-watermark::after{
+    content:"";
+    position:absolute;
+    right:18px;
+    bottom:18px;
+    width:120px;
+    height:120px;
+    background-image:url('imgs/logo.png');
+    background-size:contain;
+    background-repeat:no-repeat;
+    opacity:0.10;
+    filter:grayscale(100%);
+    z-index:0;
+    pointer-events:none;
+}
+
+@media (max-width:600px){
+    .page-watermark::after{width:72px;height:72px;right:12px;bottom:12px;opacity:0.12}
+}
+
+/* Safe fallback when background images missing */
+.bg-fallback{background-color:rgba(212,154,0,0.06)}
+
+
